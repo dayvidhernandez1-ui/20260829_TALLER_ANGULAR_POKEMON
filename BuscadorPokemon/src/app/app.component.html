@@ -1,0 +1,48 @@
+<main class="page">
+  <header class="hero">
+    <div class="pokeball" aria-hidden="true"></div>
+    <h1>Pokedex</h1>
+    <p>Busca cualquier Pokemon por nombre o numero</p>
+  </header>
+
+  <form class="search" (ngSubmit)="search()">
+    <input
+      type="text"
+      name="query"
+      [(ngModel)]="query"
+      placeholder="Ej: pikachu, charizard, 25..."
+      autocomplete="off"
+      aria-label="Nombre del Pokemon"
+    />
+    <button type="submit" [disabled]="loading">
+      {{ loading ? 'Buscando...' : 'Buscar' }}
+    </button>
+  </form>
+
+  <section class="result" aria-live="polite">
+    <p class="error" *ngIf="error">{{ error }}</p>
+
+    <article class="card" *ngIf="pokemon && !loading">
+      <span class="id">{{ padId(pokemon.id) }}</span>
+      <img
+        [src]="pokemon.image"
+        [alt]="'Imagen de ' + pokemon.name"
+        class="sprite"
+      />
+      <h2 class="name">{{ pokemon.name }}</h2>
+      <div class="types">
+        <span class="type" *ngFor="let t of pokemon.types">{{ t }}</span>
+      </div>
+      <div class="stats">
+        <div>
+          <strong>{{ pokemon.height / 10 }} m</strong>
+          <span>Altura</span>
+        </div>
+        <div>
+          <strong>{{ pokemon.weight / 10 }} kg</strong>
+          <span>Peso</span>
+        </div>
+      </div>
+    </article>
+  </section>
+</main>

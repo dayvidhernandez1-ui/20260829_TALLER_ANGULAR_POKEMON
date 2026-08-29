@@ -1,0 +1,175 @@
+.page {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+}
+
+.hero {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.pokeball {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 1rem;
+  border-radius: 50%;
+  background: linear-gradient(
+    to bottom,
+    var(--red) 0 45%,
+    var(--ink) 45% 55%,
+    var(--white) 55% 100%
+  );
+  border: 3px solid var(--ink);
+  position: relative;
+}
+
+.pokeball::after {
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  background: var(--white);
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.hero h1 {
+  font-size: 2.25rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--red);
+}
+
+.hero p {
+  color: #78716c;
+  font-size: 0.95rem;
+}
+
+.search {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+.search input {
+  flex: 1;
+  padding: 0.85rem 1rem;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  font-size: 1rem;
+  font-family: inherit;
+  outline: none;
+  background: var(--white);
+}
+
+.search input:focus {
+  border-color: var(--red);
+}
+
+.search button {
+  padding: 0.85rem 1.5rem;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  background: var(--red);
+  color: var(--white);
+  font-weight: 600;
+  font-size: 1rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.search button:hover:not(:disabled) {
+  background: var(--red-dark);
+}
+
+.search button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.error {
+  text-align: center;
+  color: var(--red);
+  background: #fee2e2;
+  border: 2px solid var(--red);
+  padding: 1rem;
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+.card {
+  background: var(--white);
+  border: 3px solid var(--ink);
+  border-radius: 20px;
+  padding: 1.5rem;
+  text-align: center;
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.id {
+  display: inline-block;
+  color: #a8a29e;
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+
+.sprite {
+  width: 220px;
+  height: 220px;
+  object-fit: contain;
+  margin: 0 auto;
+  display: block;
+  background: radial-gradient(circle, #fef3c7 0%, transparent 70%);
+}
+
+.name {
+  text-transform: capitalize;
+  font-size: 1.75rem;
+  font-weight: 800;
+  margin-top: 0.5rem;
+}
+
+.types {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  margin: 0.75rem 0 1.25rem;
+}
+
+.type {
+  text-transform: capitalize;
+  background: var(--yellow);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  padding: 0.25rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.stats {
+  display: flex;
+  justify-content: center;
+  gap: 2.5rem;
+  border-top: 2px dashed #d6d3d1;
+  padding-top: 1.25rem;
+}
+
+.stats div {
+  display: flex;
+  flex-direction: column;
+}
+
+.stats strong {
+  font-size: 1.15rem;
+}
+
+.stats span {
+  font-size: 0.8rem;
+  color: #78716c;
+}
